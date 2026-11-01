@@ -12,21 +12,24 @@
 # Řídicí jednotka STM32 - aplikace od 0x08005000 (bez bootloaderu), build Release.
 # Verze = FW_VERSION v firmware/cme_evse/Core/Inc/config.h (registr 101), celé číslo.
 [stm32]
-version = 8
+version = 16
 file = "cme_evse.bin"
 
 # Nabíjecí modul chargebyte CME - šifrovaný .srec z release chargebyte.
 # min_bootloader = nejnižší verze bootloaderu CME, se kterou update poběží.
-# Klíč varianty musí odpovídat nastavení CME_VARIANT na ESP.
+# min_stm32 = nejnižší STM32, se kterým CME nabíjí (CME 2.5.0: 0x300 EVSEMaxLimits a DebugInfo od STM32 15).
+# Klíč varianty musí odpovídat nastavení CME_VARIANT na ESP (od CME 2.5.0 AC2_AC20_TLS13_EIM;
+# release 2.5.0 nemá NO-TLS - ESP do 0.1.4 s DIN_AC2_DC2_NO-TLS CME 2.5.0 nenabídne).
 [cme]
-version = "2.4.2"
+version = "2.5.0"
 min_bootloader = 15
+min_stm32 = 16
 
 [cme.variants]
-"DIN_AC2_DC2_NO-TLS" = "cme_2.4.2_DIN_AC2_DC2_NO-TLS.srec"
+"AC2_AC20_TLS13_EIM" = "cme_2.5.0_AC2_AC20_TLS13_EIM.srec"
 
 # Komunikační modul ESP32 - micropython.bin z buildu (ne firmware.bin).
-# Verze = VERSION v ESP32_APP/backend/version.py. Odkomentovat, až bude obraz v repu.
+# Verze = VERSION v ESP32_APP/backend/version.py.
 [esp]
-version = "0.1.4"
-file = "esp_0.1.4.bin"
+version = "0.1.5"
+file = "esp_0.1.5.bin"

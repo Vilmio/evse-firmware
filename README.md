@@ -101,7 +101,11 @@ Generuje ho `tools/build_manifest.py`, čte `ESP32_APP/backend/fw/updater.py`:
 ```
 
 - Aktualizace se nabídne, jen když je verze v manifestu **vyšší** než ve stanici.
-- Klíč varianty CME musí odpovídat `CME_VARIANT` na ESP (výchozí `DIN_AC2_DC2_NO-TLS`).
+- Klíč varianty CME musí odpovídat `CME_VARIANT` na ESP: do CME 2.4.2 `DIN_AC2_DC2_NO-TLS`,
+  ESP pro CME 2.5.0 má výchozí `AC2_AC20_TLS13_EIM` (release 2.5.0 variantu NO-TLS nemá).
+- `cme.min_stm32` (volitelné, v `firmware.toml` v sekci `[cme]`): ESP nenahraje CME, dokud STM32
+  nemá aspoň tuto verzi. CME 2.5.0 vyžaduje `min_stm32 = 15` (zpráva 0x300 a dekódování DebugInfo);
+  starší ESP klíč ignoruje, ale variantu `AC2_AC20_TLS13_EIM` nezná, takže CME 2.5.0 nenabídne.
 - ESP stažený obraz odmítne, když nesedí `size` nebo `sha256`.
 
 ## Upozornění

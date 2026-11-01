@@ -98,7 +98,14 @@ def check_cme(section: dict) -> dict:
         if version not in name:
             raise ReleaseError("cme variant {}: file name {} does not contain version {}".format(variant, name, version))
         out[variant] = entry(data, name)
-    return {"version": version, "min_bootloader": min_bootloader, "variants": out}
+    result = {"version": version, "min_bootloader": min_bootloader, "variants": out}
+    # volitelne: nejstarsi STM32, se kterym CME nabiji (ESP pred nim CME nenahraje)
+    min_stm32 = section.get("min_stm32")
+    if min_stm32 is not None:
+        if not isinstance(min_stm32, int):
+            raise ReleaseError("cme.min_stm32 must be an integer")
+        result["min_stm32"] = min_stm32
+    return result
 
 
 def files_of(target: str, item: dict) -> dict:
